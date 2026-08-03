@@ -12,6 +12,9 @@ htmlcov/
 # 環境変数
 .env
 
+# ローカル学習メモ
+LEARNING_NOTES.md
+
 # ChromaDB
 chroma_db/
 
