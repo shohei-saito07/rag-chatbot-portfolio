@@ -3,6 +3,8 @@
 実行: streamlit run rag_app.py
 """
 
+import html
+
 import streamlit as st
 
 from services.rag_service import SAMPLE_DOCUMENTS, create_rag_chain
@@ -43,8 +45,6 @@ DOCUMENTS = [
 # セッション状態の初期化
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
-if "documents" not in st.session_state:
-    st.session_state.documents = DOCUMENTS.copy()
 
 # LLMとChainの初期化
 @st.cache_resource
@@ -82,11 +82,16 @@ with left_col:
     st.markdown("---")
     if st.session_state.chat_history:
         for item in st.session_state.chat_history:
-            st.markdown(f'<div class="chat-user">💬 {item["query"]}</div>', unsafe_allow_html=True)
+            safe_query = html.escape(str(item["query"]))
+            st.markdown(f'<div class="chat-user">💬 {safe_query}</div>', unsafe_allow_html=True)
             if item["sources"]:
-                sources_html = "".join([f'<span class="source-badge">📄 {s}</span>' for s in item["sources"]])
+                sources_html = "".join(
+                    f'<span class="source-badge">📄 {html.escape(str(source))}</span>'
+                    for source in item["sources"]
+                )
                 st.markdown(f"<div style='margin-bottom:8px'>{sources_html}</div>", unsafe_allow_html=True)
-            st.markdown(f'<div class="chat-ai">🤖 {item["answer"]}</div>', unsafe_allow_html=True)
+            safe_answer = html.escape(str(item["answer"])).replace("\n", "<br>")
+            st.markdown(f'<div class="chat-ai">🤖 {safe_answer}</div>', unsafe_allow_html=True)
     else:
         st.markdown('<div style="text-align:center;padding:48px 0;color:#475569;"><div style="font-size:2.5rem;margin-bottom:12px">💬</div><p>質問を入力してください</p></div>', unsafe_allow_html=True)
     st.markdown("---")
@@ -123,20 +128,13 @@ with left_col:
                     st.rerun()
 
 with right_col:
-    st.markdown(f'<div class="stat-card"><div class="stat-number">{len(st.session_state.documents)}</div><div class="stat-label">登録ドキュメント数</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="stat-card"><div class="stat-number">{len(DOCUMENTS)}</div><div class="stat-label">サンプル文書数</div></div>', unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<p class="section-title">登録ドキュメント</p>', unsafe_allow_html=True)
-    for doc in st.session_state.documents:
-        st.markdown(f'<div class="doc-card"><h4>📄 {doc["title"]}</h4><p>{doc["content"][:60]}...</p></div>', unsafe_allow_html=True)
-    st.markdown("---")
-    st.markdown('<p class="section-title">ドキュメントを追加</p>', unsafe_allow_html=True)
-    new_title = st.text_input("タイトル", placeholder="例: 採用フロー")
-    new_content = st.text_area("内容", placeholder="ドキュメントの内容を入力...", height=100)
-    if st.button("➕ 追加", use_container_width=True):
-        if new_title and new_content:
-            new_doc = {"id": str(len(st.session_state.documents) + 1), "title": new_title, "content": new_content}
-            st.session_state.documents.append(new_doc)
-            st.success(f"「{new_title}」を追加しました")
-            st.rerun()
-        else:
-            st.warning("タイトルと内容を入力してください")
+    st.markdown('<p class="section-title">サンプル文書</p>', unsafe_allow_html=True)
+    for doc in DOCUMENTS:
+        safe_title = html.escape(str(doc["title"]))
+        safe_content = html.escape(str(doc["content"])[:60])
+        st.markdown(
+            f'<div class="doc-card"><h4>📄 {safe_title}</h4><p>{safe_content}...</p></div>',
+            unsafe_allow_html=True,
+        )
