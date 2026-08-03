@@ -1,0 +1,44 @@
+[
+  {
+    "id": "remote_work_days",
+    "question": "リモートワークは週何日までですか？",
+    "should_answer": true,
+    "expected_source": "リモートワーク規定"
+  },
+  {
+    "id": "remote_work_days_paraphrase",
+    "question": "在宅勤務は週に何日までできますか？",
+    "should_answer": true,
+    "expected_source": "リモートワーク規定"
+  },
+  {
+    "id": "overtime_over_45_hours",
+    "question": "残業45時間を超えた場合は？",
+    "should_answer": true,
+    "expected_source": "残業申請ルール"
+  },
+  {
+    "id": "paid_leave_application_deadline",
+    "question": "有給休暇はいつまでに申請すればよいですか？",
+    "should_answer": true,
+    "expected_source": "有給休暇申請ルール"
+  },
+  {
+    "id": "cafeteria_curry_price",
+    "question": "社員食堂のカレーはいくらですか？",
+    "should_answer": false,
+    "expected_source": null
+  },
+  {
+    "id": "bonus_payment_month",
+    "question": "賞与は何月に支給されますか？",
+    "should_answer": false,
+    "expected_source": null
+  },
+  {
+    "id": "internal_wifi_password",
+    "question": "社内Wi-Fiのパスワードは何ですか？",
+    "should_answer": false,
+    "expected_source": null
+  }
+]

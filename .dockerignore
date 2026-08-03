@@ -1,0 +1,11 @@
+.git
+.gitignore
+.idea
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.env
+chroma_db
+tests
