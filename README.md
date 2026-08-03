@@ -28,7 +28,9 @@ GitHubで公開できるポートフォリオとして、秘密情報や非公�
 ## 主な構成
 
 ```text
-rag-chatbot/
+rag-chatbot-portfolio/
+├── .env.example           # 公開可能な環境変数の設定例
+├── .github/workflows/     # push・PR時に動くCI
 ├── README.md              # 人間・GitHub向けの説明
 ├── DEVELOPMENT_LOG.md     # 開発経緯と次回作業メモ
 ├── AGENTS.md              # Codex向けの作業ルール
@@ -47,7 +49,9 @@ rag-chatbot/
 ├── tests/
 │   ├── test_environment.py
 │   └── test_rag_service.py
+├── Makefile               # よく使うコマンドの入口
 ├── pyproject.toml
+├── uv.lock                # 依存関係のバージョン固定
 ├── Dockerfile
 └── docker-compose.yml
 ```
@@ -235,9 +239,13 @@ make eval
 
 ```text
 [OK] remote_work_days: リモートワークは週何日までですか？
+[OK] remote_work_days_paraphrase: 在宅勤務は週に何日までできますか？
+[OK] overtime_over_45_hours: 残業45時間を超えた場合は？
 [OK] cafeteria_curry_price: 社員食堂のカレーはいくらですか？
+[OK] bonus_payment_month: 賞与は何月に支給されますか？
+[OK] internal_wifi_password: 社内Wi-Fiのパスワードは何ですか？
 
-3/3 passed
+6/6 passed
 ```
 
 ## Embeddingモデル比較
@@ -259,7 +267,7 @@ uv run python -m scripts.compare_embeddings --model qwen3-embedding:0.6b
 
 ## Docker
 
-Docker内のAPIから、Mac上で起動しているOllamaへ接続します。
+Docker内のAPIから、ホストOSで起動しているOllamaへ接続します。
 
 ```bash
 make docker-build
