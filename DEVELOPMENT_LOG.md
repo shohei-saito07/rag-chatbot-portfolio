@@ -273,7 +273,7 @@ Collection expecting embedding with dimension of 3072, got 768
 
 ### 対応内容
 
-- 既存の `chroma_db` を `/private/tmp/rag-chatbot-chroma-3072-backup-20260720` へ退避した。
+- 既存の `chroma_db` をローカルの一時ディレクトリへ退避した。
 - `make eval` を再実行し、`nomic-embed-text` 用の新しい `chroma_db` を生成した。
 - 元のDBは削除せず、一時バックアップとして残した。
 - 以前にPDFを取り込んでいた場合は、新しいDBへの再取込みが必要になる。
@@ -421,7 +421,7 @@ b1ccc1e feat: add PDF ingestion command
 
 ### 現在の状態
 
-- GitHub リポジトリ: `shohei-saito07/rag-chatbot`
+- GitHub リポジトリ: 開発用privateリポジトリ
 - 可視性: private
 - ブランチ: `main`
 - ローカルとGitHub: 同期済み
